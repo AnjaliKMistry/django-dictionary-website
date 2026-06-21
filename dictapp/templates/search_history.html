@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Search History — WordWise{% endblock %}
+
+{% block content %}
+<div class="history-header">
+  <h2>Search History</h2>
+  <a href="{% url 'search' %}" class="btn btn-outline btn-sm">+ New search</a>
+</div>
+
+{% if history %}
+<ul class="history-list">
+  {% for item in history %}
+  <li class="history-item">
+    <span class="history-word">
+      <a href="{% url 'search' %}?word={{ item.word }}">{{ item.word|title }}</a>
+    </span>
+    <span class="history-time">{{ item.searched_at|date:"d M Y, H:i" }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state">
+  <div class="empty-icon">🔍</div>
+  <p>No search history yet.</p>
+  <a href="{% url 'search' %}" class="btn btn-primary">Search a word</a>
+</div>
+{% endif %}
+{% endblock %}

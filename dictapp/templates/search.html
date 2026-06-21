@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{% if result %}{{ result.word|title }} — {% endif %}Search — WordWise{% endblock %}
+
+{% block content %}
+<h2 class="search-heading">Search a Word</h2>
+
+<form class="search-form" method="GET" action="{% url 'search' %}" id="searchForm">
+  <input type="text" name="word" value="{{ request.GET.word }}" placeholder="Enter a word… e.g. serendipity" required />
+  <button type="submit" class="btn btn-primary" id="searchBtn">
+    <span class="btn-label">Search</span>
+    <span class="btn-spinner" aria-hidden="true"></span>
+  </button>
+</form>
+
+{% if error %}
+<p class="error-message search-result-animate">⚠ {{ error }}</p>
+{% endif %}
+
+{% if result %}
+<div class="result-card search-result-animate">
+
+  <!-- Word + audio + favorite -->
+  <div class="result-header">
+    <span class="result-word">{{ result.word|title }}</span>
+
+    {% if result.audio %}
+    <button class="audio-btn" title="Play pronunciation" onclick="new Audio('{{ result.audio }}').play()">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77 0-4.28-2.99-7.86-7-8.77z" />
+      </svg>
+    </button>
+    {% endif %}
+
+    {% if user.is_authenticated %}
+    {% with first_def=result.meanings.0.definitions.0.definition %}
+    <form method="POST" action="{% url 'add_favorite' %}" style="display:inline;">
+      {% csrf_token %}
+      <input type="hidden" name="word" value="{{ result.word }}">
+      <input type="hidden" name="meaning" value="{{ first_def }}">
+      <button type="submit" class="fav-btn">☆ Add to Favorites</button>
+    </form>
+    {% endwith %}
+    {% endif %}
+  </div>
+
+  {% if result.phonetic %}
+  <p class="result-phonetic">{{ result.phonetic }}</p>
+  {% endif %}
+
+  <!-- Meanings -->
+  {% for meaning in result.meanings %}
+  <div class="pos-section">
+    <span class="pos-label">{{ meaning.partOfSpeech }}</span>
+    <ul class="definitions-list">
+      {% for def in meaning.definitions %}
+      {% if def.definition %}
+      <li>
+        <span class="def-index">{{ forloop.counter }}.</span>
+        {{ def.definition }}
+        {% if def.example %}
+        <div class="def-example">{{ def.example }}</div>
+        {% endif %}
+        {% if def.synonyms %}
+        <div class="pills-row">
+          <span class="pills-label">Synonyms</span>
+          {% for s in def.synonyms %}<span class="pill pill-syn">{{ s }}</span>{% endfor %}
+        </div>
+        {% endif %}
+        {% if def.antonyms %}
+        <div class="pills-row">
+          <span class="pills-label">Antonyms</span>
+          {% for a in def.antonyms %}<span class="pill pill-ant">{{ a }}</span>{% endfor %}
+        </div>
+        {% endif %}
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+
+  {% if result.origin %}
+  <p class="result-origin"><strong>Origin:</strong> {{ result.origin }}</p>
+  {% endif %}
+
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    var form = document.getElementById('searchForm');
+    var btn = document.getElementById('searchBtn');
+    if (!form || !btn) return;
+
+    form.addEventListener('submit', function () {
+      var label = btn.querySelector('.btn-label');
+      btn.disabled = true;
+      btn.classList.add('is-loading');
+      if (label) label.textContent = 'Searching...';
+    });
+  })();
+</script>
+{% endblock %}

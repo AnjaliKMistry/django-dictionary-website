@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Favorites — WordWise{% endblock %}
+
+{% block content %}
+<div class="fav-header">
+    <h2>⭐ My Favorites</h2>
+    <a href="{% url 'search' %}" class="btn btn-outline btn-sm">+ Add words</a>
+</div>
+
+{% if favorites %}
+<div class="fav-grid">
+    {% for fav in favorites %}
+    <div class="fav-card">
+        <div class="fav-card-word">
+            <a href="{% url 'search' %}?word={{ fav.word }}">{{ fav.word|title }}</a>
+        </div>
+        <p class="fav-card-meaning">{{ fav.meaning }}</p>
+        <p class="fav-card-date">Saved {{ fav.added_at|date:"d M Y" }}</p>
+        <div class="fav-card-actions">
+            <form method="POST" action="{% url 'remove_favorite' fav.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm">🗑 Remove</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">🌟</div>
+    <p>No favorite words yet — search and save some!</p>
+    <a href="{% url 'search' %}" class="btn btn-primary">Start searching</a>
+</div>
+{% endif %}
+{% endblock %}

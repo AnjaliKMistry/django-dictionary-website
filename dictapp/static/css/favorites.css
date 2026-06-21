@@ -1,0 +1,93 @@
+/* favorites.css */
+
+.fav-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.fav-header h2 {
+    font-family: 'Merriweather', serif;
+    font-size: 1.8rem;
+    color: var(--text);
+}
+
+.fav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.fav-card {
+    background: var(--surface);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: box-shadow 0.2s, transform 0.15s;
+    border-top: 4px solid var(--accent);
+}
+
+.fav-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.fav-card-word {
+    font-family: 'Merriweather', serif;
+    font-size: 1.3rem;
+    color: var(--text);
+}
+
+.fav-card-word a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.fav-card-word a:hover {
+    text-decoration: underline;
+}
+
+.fav-card-meaning {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+}
+
+.fav-card-date {
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+.fav-card-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 64px 20px;
+    color: var(--muted);
+}
+
+.empty-state .empty-icon {
+    font-size: 3.5rem;
+    margin-bottom: 14px;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    margin-bottom: 22px;
+}
+
+@media (max-width: 480px) {
+    .fav-grid {
+        grid-template-columns: 1fr;
+    }
+}

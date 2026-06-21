@@ -1,0 +1,116 @@
+/* home.css */
+
+.home-hero {
+    text-align: center;
+    padding: 48px 20px 32px;
+}
+
+.home-hero h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 2.4rem;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.home-hero .subtitle {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 36px;
+}
+
+/* ── Search bar on home ── */
+.home-search-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+}
+
+.home-search-form input[type="text"] {
+    width: 100%;
+    max-width: 480px;
+    padding: 14px 20px;
+    font-size: 1rem;
+    border: 2px solid var(--border);
+    border-radius: 50px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.home-search-form input[type="text"]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.15);
+}
+
+.home-search-form input[type="text"]::placeholder {
+    color: #94a3b8;
+}
+
+.home-search-form button {
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 1rem;
+}
+
+/* ── Word of the day card ── */
+.wotd-card {
+    background: var(--surface);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+    padding: 36px 40px;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+    border-top: 5px solid var(--primary);
+}
+
+.wotd-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.wotd-word {
+    font-family: 'Merriweather', serif;
+    font-size: 2.2rem;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.wotd-meaning {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+    line-height: 1.65;
+}
+
+.wotd-description {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    font-style: italic;
+    margin-bottom: 28px;
+}
+
+.wotd-cta {
+    margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+    .home-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .wotd-card {
+        padding: 24px 20px;
+    }
+
+    .wotd-word {
+        font-size: 1.7rem;
+    }
+}

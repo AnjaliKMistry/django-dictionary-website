@@ -1,0 +1,5 @@
+/* signup.css — reuses auth-card from login.css, minimal overrides */
+
+.auth-card h2 {
+  margin-bottom: 24px;
+}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home — WordWise{% endblock %}
+
+{% block content %}
+<div class="home-hero">
+  <h1>Discover Words. Expand Your World.</h1>
+  <p class="subtitle">Search any English word for definitions, phonetics, synonyms and more.</p>
+
+  <form class="home-search-form" method="GET" action="{% url 'search' %}">
+    <input type="text" name="word" placeholder="Search a word… e.g. ephemeral" required />
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+</div>
+
+<!-- Word of the Day -->
+<div class="wotd-card">
+  <p class="wotd-label">✨ Word of the Day</p>
+  <h2 class="wotd-word">{{ word_of_the_day.word|title }}</h2>
+  <p class="wotd-meaning">{{ word_of_the_day.meaning }}</p>
+  <p class="wotd-description">{{ word_of_the_day.description }}</p>
+  <div class="wotd-cta">
+    <a href="{% url 'search' %}?word={{ word_of_the_day.word }}" class="btn btn-primary">Look it up →</a>
+  </div>
+</div>
+{% endblock %}
