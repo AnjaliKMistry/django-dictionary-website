@@ -86,3 +86,10 @@ requirements.txt
 ## License
 
 This project was built as a learning / portfolio project. Feel free to use and adapt it.
+
+## Author
+
+**Anjali Mistry**  
+B.E – Computer Engineering    
+LJ University    
+[AnjaliKMistry](https://github.com/AnjaliKMistry)
